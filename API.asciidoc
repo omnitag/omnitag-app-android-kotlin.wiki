@@ -1,0 +1,289 @@
+:toc:
+:toc-placement!:
+toc::[]
+
+= API
+== Send Action Beacon
+```kotlin
+val bundle = Bundle()
+val json = JsonBuilder(
+    "member_name" to "Eason",
+    "attributes" to JsonBuilder(
+        "Color" to arrayOf("Black", "Grey", "Yellow"),
+        "Size" to arrayOf("Large", "Medium", "Small"),
+        "country" to "Taiwan",
+        "age" to 18,
+        "notification" to true)
+).toString()
+
+bundle.putString(OmniAnalytics.PayloadType.EVENT_LABEL, json)
+bundle.putString(OmniAnalytics.PayloadType.EVENT_ACTION, OmniAnalytics.EventActionType.CLICK_MENU)
+bundle.putString(OmniAnalytics.PayloadType.EVENT_CATEGORY, "TestCategory")
+bundle.putInt(OmniAnalytics.PayloadType.EVENT_VALUE, 123)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Complete Registration
+```kotlin
+val completeRegistration = CompleteRegistration()
+completeRegistration.setBirthdayYear("1994")
+completeRegistration.setGender(OmniAnalytics.GenderType.MALE)
+completeRegistration.setCity("Taipei")
+completeRegistration.setRegType("regType")
+
+val bundle = Bundle()
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_CATEGORY,
+    OmniAnalytics.EventCategoryType.COMPLETE_REGISTRATION
+)
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.COMPLETE_REGISTRATION
+)
+bundle.putSerializable(
+    OmniAnalytics.EventActionType.COMPLETE_REGISTRATION,
+    completeRegistration
+)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Content Group
+```kotlin
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.CONTENT_GROUP, "Home")
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Product Impressions
+```kotlin
+val impression1 = Impression("12345", "Triblend Android T-Shirt")
+impression1.setPrice("15.25")
+impression1.setBrand("Google")
+impression1.setCategory("Apparel")
+impression1.setVariant("Gray")
+impression1.list = "Search Results"
+impression1.setPosition("1")
+
+val impression2 = Impression("123455", "Same list T-Shirt")
+impression2.setPrice("15.25")
+impression2.setBrand("Google")
+impression2.setCategory("Apparel")
+impression2.setVariant("Gray")
+impression2.list = "Search Results"
+impression2.setPosition("2")
+
+val impression3 = Impression("67890", "Donut Friday Scented T-Shirt")
+impression3.setPrice("33.75")
+impression3.setBrand("Google")
+impression3.setCategory("Apparel")
+impression3.setVariant("Black")
+impression3.setPosition("1")
+
+val arrayList = ArrayList<Impression>(listOf(impression1, impression2, impression3))
+
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.CONTENT_GROUP, "default category list")
+bundle.putString(OmniAnalytics.PayloadType.CURRENCY_CODE, "TWD")
+bundle.putSerializable(OmniAnalytics.DataType.IMPRESSIONS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.PAGEVIEW, bundle)
+```
+
+
+== Product Click
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+
+val arrayList = ArrayList<Product>(listOf(product1))
+
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.PRODUCT_ACTION_LIST, "Search Results")
+bundle.putString(OmniAnalytics.PayloadType.CURRENCY_CODE, "TWD")
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.CLICK_PRODUCT
+)
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Product Detail Impressions
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+
+val arrayList = ArrayList<Product>(listOf(product1))
+
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.PRODUCT_ACTION_LIST, "category list")
+bundle.putString(OmniAnalytics.PayloadType.CURRENCY_CODE, "TWD")
+bundle.putSerializable(
+    OmniAnalytics.PayloadType.PRODUCT_ACTION,
+    OmniAnalytics.ActionType.DETAIL
+)
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.PAGEVIEW, bundle)
+```
+
+
+== Add To Cart
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+
+val arrayList = ArrayList<Product>(listOf(product1))
+
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.CURRENCY_CODE, "TWD")
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.ADD_TO_CART
+)
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Remove From Cart
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+
+val arrayList = ArrayList<Product>(listOf(product1))
+
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.CURRENCY_CODE, "TWD")
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.REMOVE_FROM_CART
+)
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Promotion Impressions
+```kotlin
+val promotion1 = Promotion("JUNE_PROMO13", "June Sale")
+promotion1.setCreative("banner1")
+promotion1.setPosition("slot1")
+
+val promotion2 = Promotion("FREE_SHIP13", "Free Shipping Promo")
+promotion2.setCreative("skyscraper1")
+promotion2.setPosition("slot2")
+
+val arrayList =
+    ArrayList<Promotion>(listOf(promotion1, promotion2))
+
+val bundle = Bundle()
+bundle.putSerializable(OmniAnalytics.DataType.PROMOTIONS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.PAGEVIEW, bundle)
+```
+
+
+== Promotion Clicks
+```kotlin
+val promotion1 = Promotion("JUNE_PROMO13", "June Sale")
+promotion1.setCreative("banner1")
+promotion1.setPosition("slot1")
+
+val arrayList = ArrayList<Promotion>(listOf(promotion1))
+
+val bundle = Bundle()
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.CLICK_PROMOTION
+)
+bundle.putSerializable(OmniAnalytics.DataType.PROMOTIONS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.PAGEVIEW, bundle)
+```
+
+
+== Purchases
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+val product2 = Product("product2_id", "product2_name", "12.12", 2)
+val product3 = Product("product3_id", "product3_name", "15.15", 3)
+
+val arrayList =
+    ArrayList<Product>(listOf(product1, product2, product3))
+
+val bundle = Bundle()
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.PURCHASE
+)
+bundle.putFloat(OmniAnalytics.PayloadType.REVENUE, 20.20f)
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Refunds
+
+=== Full Refunds
+```kotlin
+val bundle = Bundle()
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.REFUND
+)
+bundle.putString(OmniAnalytics.PayloadType.TRANSACTION_ID, "ABC")
+bundle.putString(OmniAnalytics.PayloadType.PRODUCT_ACTION, "custom_product_action")
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+=== Partial Refunds
+```kotlin
+val product1 = Product("product1_id", "product1_name", "10.10", 1)
+product1.setBrand("Omni_Brand")
+product1.setCategory("Omni_Category")
+product1.setVariant("Omni_Variant")
+product1.setCoupon("Omni_Coupon")
+val product2 = Product("product2_id", "product2_name", "12.12", 2)
+val product3 = Product("product3_id", "product3_name", "15.15", 3)
+
+val arrayList =
+    ArrayList<Product>(listOf(product1, product2, product3))
+
+val bundle = Bundle()
+bundle.putString(
+    OmniAnalytics.PayloadType.EVENT_ACTION,
+    OmniAnalytics.EventActionType.REFUND
+)
+bundle.putString(OmniAnalytics.PayloadType.TRANSACTION_ID, "ABC")
+bundle.putString(OmniAnalytics.PayloadType.PRODUCT_ACTION, "custom_product_action")
+bundle.putSerializable(OmniAnalytics.DataType.PRODUCTS, arrayList)
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
+
+
+== Checkout
+```kotlin
+val bundle = Bundle()
+bundle.putString(OmniAnalytics.PayloadType.EVENT_ACTION, OmniAnalytics.EventActionType.CLICK_CHECKOUT)
+bundle.putString(OmniAnalytics.PayloadType.PRODUCT_ACTION, "custom_product_action")
+bundle.putInt(OmniAnalytics.PayloadType.CHECKOUT_STEP, position)
+bundle.putString(OmniAnalytics.PayloadType.CHECKOUT_STEP_OPTION, checkoutArray[position])
+OmniAnalytics.getInstance(this@MainActivity)?.logEvent(OmniAnalytics.HitType.EVENT, bundle)
+```
